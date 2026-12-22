@@ -1,0 +1,60 @@
+# Brand Signal Agent
+
+Brand Signal Agent (`brand-signal-agent`) is an AI signal and brand triage agent. It monitors public sources (Reddit, Hacker News, public web pages via Playwright), filters noise with a bounded LLM agent, and queues high-signal alerts (brand abuse/lookalikes, product bugs, buying-intent leads) for human-in-the-loop approval.
+
+## Architecture
+
+The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind CSS. Mentions are stored in PostgreSQL (Neon) through Drizzle ORM. Claude, via `@anthropic-ai/sdk`, classifies each item; Zod validates structured outputs. Playwright fetches public pages. Vitest covers unit tests, and ESLint keeps the codebase consistent.
+
+### Data model
+
+| Table | Purpose |
+| --- | --- |
+| `watchlists` | Brand names, official domains, and keywords to monitor |
+| `raw_mentions` | Deduplicated source items keyed by `content_hash` |
+| `triage_items` | Category, severity, confidence, draft action, and review status |
+| `agent_traces` | Model, tool calls, tokens, latency, and USD cost per run |
+| `eval_runs` | Prompt-version metrics from the eval harness |
+
+### Agent pipeline
+
+1. Source adapters (`reddit`, `hackernews`, `playwright`) implement a common `SourceAdapter` interface and deduplicate on `content_hash`.
+2. Each item may use at most 3 bounded tools: `fetch_page_context`, `check_domain_authenticity`, and `search_prior_incidents`.
+3. Claude Haiku runs by default. Claude Sonnet is used only when confidence is below 0.75 or severity is `high`.
+4. Agent outputs are validated with Zod. Malformed JSON gets at most 1 retry.
+5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
+6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
+
+## Evaluation Results
+
+| Prompt Version | Precision | Recall | Schema Pass Rate | p95 Latency | Cost / 100 Mentions |
+| --- | --- | --- | --- | --- | --- |
+| — | — | — | — | — | — |
+
+## Local Setup
+
+This repository currently contains starter documentation and config only. App code is not scaffolded yet.
+
+1. Copy the example environment file and fill in real values. Never commit secrets.
+
+```bash
+cp .env.example .env.local
+```
+
+2. Required variables:
+
+- `DATABASE_URL` — Neon PostgreSQL connection string
+- `ANTHROPIC_API_KEY` — Anthropic API key
+- `NEXT_PUBLIC_APP_URL` — local app URL (`http://localhost:3000`)
+
+3. After the Next.js app is added, install dependencies and run the usual checks:
+
+```bash
+npm install
+npm run lint
+npm run typecheck
+npm test
+npm run dev
+```
+
+Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
