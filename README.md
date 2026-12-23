@@ -25,6 +25,8 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
 6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
 
+The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, and a watchlists page for creating and listing brands.
+
 ## Evaluation Results
 
 | Prompt Version | Precision | Recall | Schema Pass Rate | p95 Latency | Cost / 100 Mentions |
@@ -32,8 +34,6 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 | — | — | — | — | — | — |
 
 ## Local Setup
-
-This repository currently contains starter documentation and config only. App code is not scaffolded yet.
 
 1. Copy the example environment file and fill in real values. Never commit secrets.
 
@@ -47,14 +47,17 @@ cp .env.example .env.local
 - `ANTHROPIC_API_KEY` — Anthropic API key
 - `NEXT_PUBLIC_APP_URL` — local app URL (`http://localhost:3000`)
 
-3. After the Next.js app is added, install dependencies and run the usual checks:
+3. Install dependencies, apply the schema, and start the app:
 
 ```bash
 npm install
+npm run db:push
 npm run lint
 npm run typecheck
 npm test
 npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) to create and list watchlists.
 
 Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
