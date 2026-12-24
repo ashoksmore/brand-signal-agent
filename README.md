@@ -25,7 +25,7 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
 6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
 
-The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters for Reddit, Hacker News, and Playwright, and `POST /api/scan` to fetch and deduplicate mentions.
+The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters, `POST /api/scan`, and a bounded triage agent exposed at `POST /api/triage`.
 
 ## Evaluation Results
 
@@ -69,5 +69,15 @@ curl -X POST http://localhost:3000/api/scan \
 ```
 
 Reddit and Hacker News scans use public HTTP APIs. Playwright scans fetch official watchlist domains with a timeout and character cap. Repeat scans skip mentions already stored under the same `content_hash`.
+
+Triage a stored mention:
+
+```bash
+curl -X POST http://localhost:3000/api/triage \
+  -H "Content-Type: application/json" \
+  -d '{"mentionId":"<mention-uuid>"}'
+```
+
+The agent runs Claude Haiku by default, escalates to Sonnet when confidence is below 0.75 or severity is `high`, and stores every result as `pending` for human review.
 
 Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
