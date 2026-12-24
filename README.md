@@ -25,7 +25,7 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
 6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
 
-The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, and a watchlists page for creating and listing brands.
+The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters for Reddit, Hacker News, and Playwright, and `POST /api/scan` to fetch and deduplicate mentions.
 
 ## Evaluation Results
 
@@ -59,5 +59,15 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to create and list watchlists.
+
+Scan a watchlist after it exists:
+
+```bash
+curl -X POST http://localhost:3000/api/scan \
+  -H "Content-Type: application/json" \
+  -d '{"watchlistId":"<watchlist-uuid>"}'
+```
+
+Reddit and Hacker News scans use public HTTP APIs. Playwright scans fetch official watchlist domains with a timeout and character cap. Repeat scans skip mentions already stored under the same `content_hash`.
 
 Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
