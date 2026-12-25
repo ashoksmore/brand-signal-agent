@@ -25,7 +25,7 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
 6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
 
-The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters, `POST /api/scan`, and a bounded triage agent exposed at `POST /api/triage`.
+The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters, `POST /api/scan`, a bounded triage agent exposed at `POST /api/triage`, and a Triage Inbox UI with scan, filters, traces, and human review.
 
 ## Evaluation Results
 
@@ -58,7 +58,7 @@ npm test
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to create and list watchlists.
+Open [http://localhost:3000](http://localhost:3000) for the Triage Inbox, or [http://localhost:3000/watchlists](http://localhost:3000/watchlists) to create and list watchlists. Use **Run Scan** to fetch public mentions, triage them, and queue pending items for review. Approve, Edit, and Dismiss update `triage_items.status` in Postgres only; the app never auto-posts or sends anything externally.
 
 Scan a watchlist after it exists:
 
@@ -79,6 +79,15 @@ curl -X POST http://localhost:3000/api/triage \
 ```
 
 The agent runs Claude Haiku by default, escalates to Sonnet when confidence is below 0.75 or severity is `high`, and stores every result as `pending` for human review.
+
+Review a queued item:
+
+```bash
+curl -X PATCH http://localhost:3000/api/inbox/<triage-item-uuid> \
+  -H "Content-Type: application/json" \
+  -d '{"action":"approve"}'
+```
+
 
 Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
 
