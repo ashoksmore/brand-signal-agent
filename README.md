@@ -81,3 +81,7 @@ curl -X POST http://localhost:3000/api/triage \
 The agent runs Claude Haiku by default, escalates to Sonnet when confidence is below 0.75 or severity is `high`, and stores every result as `pending` for human review.
 
 Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
+
+## License & Copyright
+
+Copyright (c) 2026 Ashok S. More. All rights reserved. This repository is public for portfolio and review purposes only; no license is granted to copy, modify, or redistribute the code.
