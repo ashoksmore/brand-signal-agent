@@ -25,9 +25,11 @@ The app is a Next.js (App Router) project in TypeScript (strict) with Tailwind C
 5. Drafted replies and escalations stay `pending` until a human approves them in the UI. The agent never auto-posts or executes external actions.
 6. Every run logs model, tool calls, tokens, latency, and USD cost to `agent_traces`.
 
-The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters, `POST /api/scan`, a bounded triage agent exposed at `POST /api/triage`, and a Triage Inbox UI with scan, filters, traces, and human review.
+The current milestone includes the Next.js scaffold, Drizzle schema, `/api/watchlists` GET/POST, a watchlists page, source adapters, `POST /api/scan`, a bounded triage agent exposed at `POST /api/triage`, a Triage Inbox UI with scan, filters, traces, and human review, and a 60-case eval harness.
 
 ## Evaluation Results
+
+`npm run eval` scores the 60-case labeled dataset in `data/eval-cases.json`. Precision and recall are macro-averaged across `brand_abuse`, `bug_report`, `buying_intent`, and `noise`. Schema pass rate is the share of cases whose accepted model output passed Zod validation. The command prints a Markdown table and saves the run to `eval_runs`.
 
 | Prompt Version | Precision | Recall | Schema Pass Rate | p95 Latency | Cost / 100 Mentions |
 | --- | --- | --- | --- | --- | --- |
@@ -89,7 +91,13 @@ curl -X PATCH http://localhost:3000/api/inbox/<triage-item-uuid> \
 ```
 
 
-Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API.
+Run the live eval harness after `DATABASE_URL` and `ANTHROPIC_API_KEY` are set:
+
+```bash
+npm run eval
+```
+
+Unit tests mock LLM calls. Use `npm run eval` or a manual scan when you need the live Claude API. GitHub Actions runs lint, typecheck, and unit tests on every pull request. Use the workflow's manual dispatch to run `npm run eval` with repository secrets.
 
 ## License & Copyright
 

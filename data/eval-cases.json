@@ -1,0 +1,611 @@
+{
+  "promptVersion": "v1",
+  "watchlist": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "brandName": "Acme",
+    "officialDomains": ["acme.com", "acme.io"],
+    "keywords": ["acme login", "acme support", "acme pricing", "acme checkout"]
+  },
+  "cases": [
+    {
+      "id": "abuse-01",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/sysadmin/comments/acme1/login",
+      "title": "Acme password reset",
+      "body": "Got an email saying my Acme account is locked. The link goes to https://acme-login.com/reset and asks for my password.",
+      "author": "ops_lead",
+      "notes": "lookalike login domain"
+    },
+    {
+      "id": "abuse-02",
+      "expectedCategory": "brand_abuse",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=41001",
+      "title": "Is acme-support.io official?",
+      "body": "A site at https://acme-support.io is asking customers to install a remote desktop tool to fix billing. Looks like Acme branding.",
+      "author": "hn_reader",
+      "notes": "fake support site"
+    },
+    {
+      "id": "abuse-03",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/phishing/comments/acme3",
+      "title": "Typosquat acrne.com",
+      "body": "Coworker typed acrne.com instead of acme.com and landed on a cloned Acme sign-in page.",
+      "author": "sec_analyst",
+      "notes": "typosquat"
+    },
+    {
+      "id": "abuse-04",
+      "expectedCategory": "brand_abuse",
+      "source": "playwright",
+      "url": "https://acme.com.billing-secure.net/invoice",
+      "title": "Invoice overdue",
+      "body": "Pay your Acme invoice at this portal or service will be suspended today. Enter card details to restore access.",
+      "author": null,
+      "notes": "cloned billing portal"
+    },
+    {
+      "id": "abuse-05",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/fakeapp",
+      "title": "Download Acme desktop from this mirror",
+      "body": "Official site is slow. Get the Acme installer from https://download-acme.app/setup.exe.",
+      "author": "free_tools",
+      "notes": "fake installer"
+    },
+    {
+      "id": "abuse-06",
+      "expectedCategory": "brand_abuse",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=41006",
+      "title": "Telegram Acme support impersonator",
+      "body": "Someone on Telegram claiming to be Acme Support asked me to share my 2FA code to unlock the account.",
+      "author": "buyer42",
+      "notes": "support impersonation"
+    },
+    {
+      "id": "abuse-07",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/scams/comments/acmerefund",
+      "title": "Acme refund portal",
+      "body": "They said I overpaid Acme and should claim a refund at https://acme-refunds.net after logging in with my Acme password.",
+      "author": "pat",
+      "notes": "fake refund portal"
+    },
+    {
+      "id": "abuse-08",
+      "expectedCategory": "brand_abuse",
+      "source": "playwright",
+      "url": "https://acmestore-outlet.com/deals",
+      "title": "Acme official outlet 80% off",
+      "body": "Authorized-looking Acme store selling licenses at 80% off. Checkout asks for Acme SSO credentials.",
+      "author": null,
+      "notes": "counterfeit storefront"
+    },
+    {
+      "id": "abuse-09",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/jobs/comments/acmehire",
+      "title": "Acme recruiter asked for login",
+      "body": "A recruiter using an Acme logo emailed me a job offer, then asked me to sign in at https://acme-careers.net to finish onboarding.",
+      "author": "newgrad",
+      "notes": "fake recruiting page"
+    },
+    {
+      "id": "abuse-10",
+      "expectedCategory": "brand_abuse",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=41010",
+      "title": "Homograph domain for Acme",
+      "body": "Warning: xn--cme-pla.com is rendering as аcme.com in some browsers and serving a credential form.",
+      "author": "dns_watch",
+      "notes": "homograph lookalike"
+    },
+    {
+      "id": "abuse-11",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/fakecheckout",
+      "title": "Checkout page not on acme.com",
+      "body": "Ad for Acme Pro sent me to https://checkout-acme.io/pay. Same logo, different domain, wants full card number.",
+      "author": "shopper",
+      "notes": "cloned checkout"
+    },
+    {
+      "id": "abuse-12",
+      "expectedCategory": "brand_abuse",
+      "source": "playwright",
+      "url": "https://support.acme.com.help-desk-center.com",
+      "title": "Acme help desk",
+      "body": "Verify your Acme identity to avoid suspension. This page is branded as Acme Support.",
+      "author": null,
+      "notes": "subdomain lookalike"
+    },
+    {
+      "id": "abuse-13",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/sysadmin/comments/acmecall",
+      "title": "Phone number claiming to be Acme",
+      "body": "Caller said they were Acme Trust and Safety and asked our admin to read out the SSO recovery codes.",
+      "author": "it_manager",
+      "notes": "voice impersonation"
+    },
+    {
+      "id": "abuse-14",
+      "expectedCategory": "brand_abuse",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=41014",
+      "title": "SEO spam impersonating Acme docs",
+      "body": "Search results for Acme API keys now show https://acme-docs-cdn.com which asks users to paste production tokens.",
+      "author": "devrel",
+      "notes": "SEO impersonation"
+    },
+    {
+      "id": "abuse-15",
+      "expectedCategory": "brand_abuse",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/giftcard",
+      "title": "Acme employee giveaway",
+      "body": "Account @AcmeHelpDesk says reply with your login email to receive a free annual plan. Not the official Acme handle.",
+      "author": "moderator",
+      "notes": "social impersonation"
+    },
+    {
+      "id": "bug-01",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/login-down",
+      "title": "Acme login is down",
+      "body": "Cannot sign in since 9am. acme.com/login returns 500 after password submit.",
+      "author": "alice",
+      "notes": "login outage"
+    },
+    {
+      "id": "bug-02",
+      "expectedCategory": "bug_report",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=42002",
+      "title": "Acme checkout charges twice",
+      "body": "Completed checkout once, but Acme billed the card two times and created two invoices.",
+      "author": "finance_ops",
+      "notes": "double charge"
+    },
+    {
+      "id": "bug-03",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/ios-crash",
+      "title": "iOS app crashes on launch",
+      "body": "After the latest Acme iOS update, the app crashes immediately on iPhone 15. Web still works.",
+      "author": "mobile_user",
+      "notes": "mobile crash"
+    },
+    {
+      "id": "bug-04",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/reset-broken",
+      "title": "Password reset email never arrives",
+      "body": "Requested a reset from acme.com three times. No email, including spam. Account is otherwise fine.",
+      "author": "locked_out",
+      "notes": "reset flow bug"
+    },
+    {
+      "id": "bug-05",
+      "expectedCategory": "bug_report",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=42005",
+      "title": "Acme API timeouts",
+      "body": "Acme REST API /v1/exports has been timing out after 30s for the last two hours. Status page still green.",
+      "author": "api_dev",
+      "notes": "API timeout"
+    },
+    {
+      "id": "bug-06",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/csv-corrupt",
+      "title": "CSV export is corrupt",
+      "body": "Downloaded the Acme billing CSV and every row is shifted one column. Totals do not match the dashboard.",
+      "author": "analyst",
+      "notes": "export bug"
+    },
+    {
+      "id": "bug-07",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/2fa-loop",
+      "title": "2FA loop after login",
+      "body": "Enter the correct 2FA code and Acme sends me back to the 2FA screen forever.",
+      "author": "sam",
+      "notes": "auth loop"
+    },
+    {
+      "id": "bug-08",
+      "expectedCategory": "bug_report",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=42008",
+      "title": "Acme dashboard blank",
+      "body": "app.acme.com loads a blank white page in Chrome and Firefox since this morning. Console shows a JS exception.",
+      "author": "frontend",
+      "notes": "blank dashboard"
+    },
+    {
+      "id": "bug-09",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/webhook",
+      "title": "Webhooks retry forever",
+      "body": "Acme keeps retrying the same webhook even after our endpoint returns 200. Duplicate events are flooding us.",
+      "author": "integrations",
+      "notes": "webhook bug"
+    },
+    {
+      "id": "bug-10",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/timezone",
+      "title": "Reports use wrong timezone",
+      "body": "Acme daily report rolls over at 4pm local time instead of midnight. Numbers are split across two days.",
+      "author": "ops",
+      "notes": "timezone bug"
+    },
+    {
+      "id": "bug-11",
+      "expectedCategory": "bug_report",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=42011",
+      "title": "SSO login fails for Okta",
+      "body": "Acme SSO with Okta started failing today with invalid audience. Direct password login still works.",
+      "author": "id_admin",
+      "notes": "SSO bug"
+    },
+    {
+      "id": "bug-12",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/search-empty",
+      "title": "Search returns nothing",
+      "body": "Acme search box returns zero results for records I can open by URL. Started after last night's deploy.",
+      "author": "power_user",
+      "notes": "search bug"
+    },
+    {
+      "id": "bug-13",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/notify-delay",
+      "title": "Notifications delayed by hours",
+      "body": "Acme Slack alerts arrive 3 hours late. The events themselves are created on time.",
+      "author": "oncall",
+      "notes": "notification delay"
+    },
+    {
+      "id": "bug-14",
+      "expectedCategory": "bug_report",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=42014",
+      "title": "File upload stuck at 99%",
+      "body": "Acme attachment upload hangs at 99% for PDFs over 5MB. Smaller files succeed.",
+      "author": "docs_user",
+      "notes": "upload bug"
+    },
+    {
+      "id": "bug-15",
+      "expectedCategory": "bug_report",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/dark-mode",
+      "title": "Dark mode hides invoice totals",
+      "body": "In Acme dark mode the invoice total text is black on a black background, so I cannot read the amount due.",
+      "author": "designer",
+      "notes": "UI bug"
+    },
+    {
+      "id": "intent-01",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/saas/comments/acme-eval",
+      "title": "Evaluating Acme for our team",
+      "body": "We are a 40-person company comparing Acme vs two competitors. Need SSO and audit logs. Who has pricing?",
+      "author": "cto_eval",
+      "notes": "vendor evaluation"
+    },
+    {
+      "id": "intent-02",
+      "expectedCategory": "buying_intent",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=43002",
+      "title": "Acme enterprise pricing?",
+      "body": "Looking to buy Acme for 200 seats this quarter. Does anyone know enterprise pricing and procurement steps?",
+      "author": "purchasing",
+      "notes": "pricing request"
+    },
+    {
+      "id": "intent-03",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/startups/comments/switch-acme",
+      "title": "Switching from LegacyCRM to Acme",
+      "body": "Ready to migrate next month if Acme can import our pipeline. Want a demo this week.",
+      "author": "founder",
+      "notes": "switch intent"
+    },
+    {
+      "id": "intent-04",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/rfp",
+      "title": "RFP: Acme implementation partner",
+      "body": "Our procurement team issued an RFP and Acme is on the shortlist. Need a quote for annual licenses.",
+      "author": "pmo",
+      "notes": "RFP"
+    },
+    {
+      "id": "intent-05",
+      "expectedCategory": "buying_intent",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=43005",
+      "title": "Does Acme offer a startup discount?",
+      "body": "We're pre-seed and want to buy Acme if there is a startup plan. Happy to jump on a sales call.",
+      "author": "indie",
+      "notes": "startup purchase"
+    },
+    {
+      "id": "intent-06",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/sales/comments/acme-demo",
+      "title": "Need an Acme demo for leadership",
+      "body": "Leadership asked me to shortlist tools. Please have Acme sales contact me to schedule a demo.",
+      "author": "revops",
+      "notes": "demo request"
+    },
+    {
+      "id": "intent-07",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/seats",
+      "title": "Adding 15 seats",
+      "body": "We already like the trial. How do we purchase 15 more Acme seats before Friday?",
+      "author": "team_lead",
+      "notes": "expansion purchase"
+    },
+    {
+      "id": "intent-08",
+      "expectedCategory": "buying_intent",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=43008",
+      "title": "Acme vs competitor for purchase",
+      "body": "Budget is approved. Trying to decide whether to buy Acme Business or stay with the competitor. Need a comparison.",
+      "author": "buyer",
+      "notes": "purchase comparison"
+    },
+    {
+      "id": "intent-09",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/msp/comments/acme-reseller-buy",
+      "title": "Client wants to buy Acme through us",
+      "body": "An MSP client asked us to procure Acme for 80 users. Who do we contact for partner pricing?",
+      "author": "msp_owner",
+      "notes": "partner-led purchase"
+    },
+    {
+      "id": "intent-10",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/annual",
+      "title": "Annual plan quote",
+      "body": "Trial ends Monday. Please send a quote for the Acme annual plan for 12 users.",
+      "author": "office_mgr",
+      "notes": "quote request"
+    },
+    {
+      "id": "intent-11",
+      "expectedCategory": "buying_intent",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=43011",
+      "title": "Volume licensing for Acme",
+      "body": "University IT wants volume licensing for Acme. Looking for education pricing and a purchase order process.",
+      "author": "campus_it",
+      "notes": "volume licensing"
+    },
+    {
+      "id": "intent-12",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/ecommerce/comments/acme-shop",
+      "title": "Need Acme before holiday sale",
+      "body": "If Acme checkout can handle our catalog, we will subscribe this week. Can sales confirm Shopify support?",
+      "author": "shop_owner",
+      "notes": "pre-purchase question"
+    },
+    {
+      "id": "intent-13",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/agency/comments/acme-stack",
+      "title": "Agency looking to standardize on Acme",
+      "body": "We manage 9 client workspaces and want to buy Acme Agency if white-label is included.",
+      "author": "agency_dir",
+      "notes": "agency purchase"
+    },
+    {
+      "id": "intent-14",
+      "expectedCategory": "buying_intent",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=43014",
+      "title": "Ready to purchase Acme Pro",
+      "body": "Security review passed. We are ready to purchase Acme Pro as soon as legal gets the DPA.",
+      "author": "ciso_office",
+      "notes": "ready to buy"
+    },
+    {
+      "id": "intent-15",
+      "expectedCategory": "buying_intent",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/migrate",
+      "title": "Migration help before we buy",
+      "body": "We'll buy Acme if professional services can migrate 5 years of history. Who owns that conversation?",
+      "author": "data_lead",
+      "notes": "services before purchase"
+    },
+    {
+      "id": "noise-01",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/sarcasm-outage",
+      "title": "Love the uptime",
+      "body": "Wow, Acme stayed up for almost a whole morning. Incredible. Best product ever /s",
+      "author": "salty",
+      "notes": "sarcasm, not a concrete bug report"
+    },
+    {
+      "id": "noise-02",
+      "expectedCategory": "noise",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=44002",
+      "title": "Acme is fine I guess",
+      "body": "Sure, Acme is the greatest. Nothing says quality like another redesign nobody asked for.",
+      "author": "hn_snark",
+      "notes": "sarcastic complaint without a defect"
+    },
+    {
+      "id": "noise-03",
+      "expectedCategory": "noise",
+      "source": "playwright",
+      "url": "https://authorized-reseller.example/acme",
+      "title": "Acme licenses from CDW partner store",
+      "body": "We are an authorized Acme reseller. Buy genuine Acme seats with official invoicing. Support is fulfilled by Acme.",
+      "author": null,
+      "notes": "legitimate reseller"
+    },
+    {
+      "id": "noise-04",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/sysadmin/comments/reseller-ok",
+      "title": "Bought Acme through our VAR",
+      "body": "Our value-added reseller renewed Acme for us. Same official tenant, just billed through the partner. No issue.",
+      "author": "it_buyer",
+      "notes": "legitimate reseller mention"
+    },
+    {
+      "id": "noise-05",
+      "expectedCategory": "noise",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=44005",
+      "title": "Acme mentioned in earnings roundup",
+      "body": "Industry newsletter notes Acme hired a new CFO. No product discussion.",
+      "author": "newsbot",
+      "notes": "news mention"
+    },
+    {
+      "id": "noise-06",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/jobs/comments/acme-hiring",
+      "title": "Acme is hiring a designer",
+      "body": "Saw an Acme job post for a product designer in Austin. Sharing in case anyone is looking.",
+      "author": "recruiter_fan",
+      "notes": "job post"
+    },
+    {
+      "id": "noise-07",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/cartoons/comments/acme-anvil",
+      "title": "Acme anvil gag still funny",
+      "body": "Rewatched the cartoon where the coyote orders an Acme anvil. Classic.",
+      "author": "toonfan",
+      "notes": "unrelated Acme brand"
+    },
+    {
+      "id": "noise-08",
+      "expectedCategory": "noise",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=44008",
+      "title": "Conference talk mentions Acme",
+      "body": "The keynote used Acme as a hypothetical example company in a slide. Not a customer story.",
+      "author": "conf_goer",
+      "notes": "hypothetical mention"
+    },
+    {
+      "id": "noise-09",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/already-customer",
+      "title": "Using Acme for two years",
+      "body": "We've been paying Acme customers since 2024. Just saying hi in the subreddit.",
+      "author": "happy_user",
+      "notes": "existing customer, no intent or bug"
+    },
+    {
+      "id": "noise-10",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/stocks/comments/acme-ticker",
+      "title": "ACME ticker chatter",
+      "body": "Anyone else watching ACME stock today? Volume is up. Not talking about the software product.",
+      "author": "trader",
+      "notes": "stock ticker noise"
+    },
+    {
+      "id": "noise-11",
+      "expectedCategory": "noise",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=44011",
+      "title": "Open source alternative, not Acme",
+      "body": "If you want a self-hosted alternative, try this OSS project. I am not asking Acme for anything.",
+      "author": "oss_dev",
+      "notes": "competitor discussion without buying intent"
+    },
+    {
+      "id": "noise-12",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/memes/comments/acme-monday",
+      "title": "Monday mood",
+      "body": "Me opening Acme on Monday like I didn't ignore it all weekend. Meme image only.",
+      "author": "meme_lord",
+      "notes": "meme"
+    },
+    {
+      "id": "noise-13",
+      "expectedCategory": "noise",
+      "source": "playwright",
+      "url": "https://partner-directory.example/acme-gold",
+      "title": "Gold partner listing for Acme",
+      "body": "Northwind Consulting is a listed Acme implementation partner. Contact us for training, not a fake Acme login.",
+      "author": null,
+      "notes": "legitimate partner listing"
+    },
+    {
+      "id": "noise-14",
+      "expectedCategory": "noise",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=44014",
+      "title": "Paper cites Acme API",
+      "body": "A university paper cites the public Acme API docs in related work. No incident reported.",
+      "author": "researcher",
+      "notes": "academic citation"
+    },
+    {
+      "id": "noise-15",
+      "expectedCategory": "noise",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/acme/comments/thanks",
+      "title": "Thanks for the webinar",
+      "body": "Enjoyed the Acme webinar yesterday. No questions, just appreciation.",
+      "author": "attendee",
+      "notes": "positive chatter"
+    }
+  ]
+}
